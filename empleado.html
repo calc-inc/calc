@@ -7970,5 +7970,15 @@ body{padding-bottom:env(safe-area-inset-bottom) !important}
   d ? vincular(d) : arranca();
 })();
 </script>
+<style>
+@media (max-width:999px){ #v-hoy #qGrid .qbtn{gap:6px} #v-hoy #qGrid .qbtn::after{content:attr(aria-label);display:block !important;font-weight:700;font-size:.78rem;line-height:1.2;text-align:center;color:var(--text)} }
+.shsub{margin:2px 0 0;font-size:.8rem;color:var(--muted);font-weight:500;text-align:left}
+</style>
+<script>
+(function(){
+  const T = {sheetVenta:'Toca + por cada cosa que vendas.', sheetLlego:'Lo que acaban de traer.', sheetMerma:'Lo que se echó a perder o se tiró.', sheetConteo:'Cuenta lo que hay y escríbelo.'};
+  Object.entries(T).forEach(([id,t])=>{ const h = document.querySelector('#'+id+' .shhead h3'); if(!h) return; const p = document.createElement('p'); p.className = 'shsub'; p.textContent = t; h.after(p); });
+})();
+</script>
 </body>
 </html>
